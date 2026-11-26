@@ -1,5 +1,9 @@
 # Kalbo’s Data Breach — The Compendium
 
+Live compendium: https://kalvx.github.io/kalbos-data-breach/
+
+Repository: https://github.com/kalvx/kalbos-data-breach
+
 A standalone, static companion website by Kalvin W. / Kalvx. The game, streaming suite and Kalbo Experience are separate and are not modified by this project.
 
 ## Two ways to explore
@@ -31,7 +35,7 @@ Double-click `Open Kalbo Compendium.vbs`, or run `node scripts/serve.mjs` from t
 
 ## GitHub Pages
 
-Create a separate repository, such as `kalvx/kalbos-data-breach`, and push this folder to its `main` branch. In repository Settings → Pages, choose deployment from a branch, `main` and `/ (root)`. `.nojekyll` keeps the static modules intact. All asset paths are relative so the project works under a repository subpath. There are no keys, account services, backend dependencies or build packages to install.
+Published from the separate `kalvx/kalbos-data-breach` repository. Push updates to `main`; GitHub Pages automatically publishes that branch’s `/ (root)` folder. `.nojekyll` keeps the static modules intact. All asset paths are relative so the project works under a repository subpath. There are no keys, account services, backend dependencies or build packages to install.
 
 The supplied download button points to the user’s Google Drive demo link; file sharing and download availability are controlled by that Drive file. GitHub Pages hosts only the compendium, not the large Windows installer.
 
