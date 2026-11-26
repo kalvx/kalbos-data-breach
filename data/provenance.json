@@ -2,7 +2,7 @@
   "edition": "Demo 1.0",
   "internalBuild": "1.0.23",
   "snapshot": "2026-11-26",
-  "modules": 90,
+  "modules": 91,
   "source": "Read-only snapshot of Kalbot Minigames/dist; no save files or local services copied.",
   "seeds": [
     "home/mindspace.mjs",
@@ -34,5 +34,6 @@
     "socket-model.mjs",
     "uplink-model.mjs",
     "pickups.mjs"
-  ]
+  ],
+  "presentation": "Inline enemy and companion models; concept artwork and spoiler-protected real bodies."
 }

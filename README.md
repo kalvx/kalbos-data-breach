@@ -13,6 +13,8 @@ A standalone, static companion website by Kalvin W. / Kalvx. The game, streaming
 
 The Sound button starts/stops the supplied Mindspace score and workshop ambience. Audio starts off. Reduced-motion support pauses the workshop motion and model auto-rotation. The preview uses the supplied in-game attract footage, not a new story trailer.
 
+Enemy and companion profiles show their 3D models directly below the descriptions. Model viewers load automatically as you scroll, with a limited number active at once. Supplied concept art is shown full-width; the `PROFILE_ART` map in `content.mjs` accepts additional images. Nexus and Core have separate orb previews. Their real-body art and models remain inside the explicit story-spoiler disclosure.
+
 ## Edit your knowledge base
 
 - `content.mjs`: edit the seven strategy builds, enemy tactics, expanded origin/lore, route explanations, companion descriptions and controller reference. Add your own tested strategies here.
