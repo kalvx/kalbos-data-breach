@@ -1,0 +1,677 @@
+{
+  "protocols": {
+    "cache": {
+      "name": "Cache Charge",
+      "branch": "Recovered",
+      "level": 1,
+      "story": "cacheChargeUnlocked",
+      "color": "#8adfff",
+      "description": "Nexus stabilizes eight recovered stream orbs into an Atomic charge. G / RT+RB deploys it without replacing your hotbar. Leave a proximity charge on the ground, or drop it from flight for an impact blast. 30 energy, 4s recharge, large area damage. Upgrades increase blast radius and damage."
+    },
+    "flight": {
+      "name": "Vector Weave",
+      "branch": "Mobility",
+      "level": 36,
+      "cost": 1,
+      "story": "flightRecovered",
+      "color": "#91ddff",
+      "description": "Develop the recovered impulse signature into four stable emitters. Toggle flight from its assigned hotbar slot for a gradual takeoff or powered landing. Space / A rises; Ctrl / RB descends. Tap B / Circle for a short boost or hold to sustain it using energy. Shift / left-stick sprint stacks with boost. Empty energy returns to normal flight; release boost to recharge. Higher ranks improve flight speed. Works in earlier field areas. Quantum evolution remains separate."
+    },
+    "baton": {
+      "name": "Baton Strike",
+      "branch": "Execution",
+      "level": 1,
+      "color": "#74deeb",
+      "description": "Standard three-hit melee chain. Higher ranks improve baton damage. Fixed in hotbar slot 1."
+    },
+    "dash": {
+      "name": "Dash",
+      "branch": "Mobility",
+      "level": 2,
+      "color": "#6ee2f0",
+      "description": "Vector displacement. Higher ranks reduce recharge and energy cost."
+    },
+    "pulse": {
+      "name": "Pulse",
+      "branch": "Execution",
+      "level": 3,
+      "color": "#b6a2fa",
+      "description": "Close-range processor burst. Higher ranks increase damage."
+    },
+    "firewall": {
+      "name": "Firewall",
+      "branch": "Defense",
+      "level": 4,
+      "color": "#78e1b2",
+      "description": "Absorbs incoming damage with energy. Higher ranks improve protection and efficiency."
+    },
+    "packet": {
+      "name": "Packet Shot",
+      "branch": "Recovered",
+      "level": 1,
+      "color": "#6dc2ff",
+      "description": "Three energy rings projected from Kalbo’s wrist lights. Story-earned; higher ranks improve damage."
+    },
+    "vault": {
+      "name": "Vault Strike",
+      "branch": "Execution",
+      "level": 30,
+      "cost": 1,
+      "color": "#f2b86f",
+      "description": "Leap and land a melee shock strike. 22 energy · 6s recharge."
+    },
+    "storm": {
+      "name": "Storm Relay",
+      "branch": "Fabrication",
+      "level": 34,
+      "cost": 1,
+      "craft": "storm",
+      "color": "#8daaff",
+      "description": "Socket rebuilds Broadcast Storm’s field after you recover his carrier coils and grounding buses. Cast five seconds of strong area damage and slowing on a hostile group. 32 energy · 10s recharge."
+    },
+    "whirl": {
+      "name": "Baton Whirlwind",
+      "branch": "Execution",
+      "level": 34,
+      "cost": 1,
+      "craft": "whirl",
+      "color": "#83f1dd",
+      "description": "Socket rebuilds the rotary drive using recovered bearings and servo couplers. Spin with two batons for three seconds, repeatedly damaging nearby enemies and reducing incoming damage by 35%. 38 energy · 12s recharge."
+    },
+    "trap": {
+      "name": "Snare Grid",
+      "branch": "Fabrication",
+      "level": 30,
+      "cost": 1,
+      "color": "#5cdec5",
+      "description": "Place and activate a conductive puck. Intruders trigger a burst, slow and electric arcs that spread to nearby enemies. 20 energy · 7s recharge."
+    },
+    "cascade": {
+      "name": "Data Cascade",
+      "branch": "Fabrication",
+      "level": 31,
+      "cost": 1,
+      "requires": "trap",
+      "color": "#80baff",
+      "description": "Infect a nearby target with travelling data packets. Spreads to nearby enemies, damages systems and reduces defense. 26 energy · 8s recharge."
+    },
+    "detonate": {
+      "name": "Wreck Relay",
+      "branch": "Reclamation",
+      "level": 34,
+      "cost": 1,
+      "requires": "reboot",
+      "color": "#ffbb70",
+      "description": "Command one reclaimed ally, or a nearby unused mobile wreck, to run into the largest visible enemy group and explode. Consumes that bot; walls block the blast. 30 energy · 12s recharge. Higher ranks increase blast damage."
+    },
+    "reboot": {
+      "name": "Handshake Hijack",
+      "branch": "Reclamation",
+      "level": 32,
+      "cost": 1,
+      "color": "#bca2ff",
+      "description": "Attempt to reboot a nearby mobile wreck as an ally. Mobile wrecks, flying Spoofs and regular-class replicas are eligible across areas. Genuine bosses and wall panels are excluded. 65% base success · one ally per rank (max 5); integrity slowly degrades, higher ranks last longer · 25 energy · 14s recharge. Baton and Vault are offline while an ally is active."
+    }
+  },
+  "equipment": {
+    "armor": [
+      {
+        "id": "standard",
+        "name": "Reference shell",
+        "description": "Original balanced armor.",
+        "level": 1
+      },
+      {
+        "id": "reinforced",
+        "mods": {
+          "armorBonus": 20
+        },
+        "name": "Reinforced plating",
+        "description": "+20 maximum integrity.",
+        "level": 3
+      },
+      {
+        "id": "cache-shell",
+        "name": "Cache shell",
+        "description": "Recovered light armor. +8 integrity.",
+        "level": 1,
+        "drop": true,
+        "value": 5,
+        "role": "Defense / all setups",
+        "mods": {
+          "armorBonus": 8
+        }
+      },
+      {
+        "id": "bastion-shell",
+        "name": "Bastion shell",
+        "description": "+30 integrity; 3% slower movement. Heavy protection.",
+        "level": 3,
+        "drop": true,
+        "value": 12,
+        "role": "Defense / heavy",
+        "mods": {
+          "armorBonus": 30,
+          "speedMultiplier": 0.97
+        }
+      },
+      {
+        "id": "retention-shell",
+        "name": "Retention shell",
+        "description": "+65 integrity. Reclaimed vault armor.",
+        "level": 26,
+        "drop": true,
+        "tier": 2,
+        "rarity": "rare",
+        "value": 32,
+        "mods": {
+          "armorBonus": 65
+        }
+      },
+      {
+        "id": "vault-firewall-shell",
+        "name": "Vault firewall shell",
+        "description": "+45 integrity; +12% Firewall efficiency.",
+        "level": 12,
+        "drop": true,
+        "bossOnly": true,
+        "rarity": "rare",
+        "value": 55,
+        "mods": {
+          "armorBonus": 45,
+          "firewallPower": 0.12
+        }
+      }
+    ],
+    "hands": [
+      {
+        "id": "standard",
+        "name": "Standard manipulators",
+        "description": "Original articulated hands.",
+        "level": 1
+      },
+      {
+        "id": "precision",
+        "mods": {
+          "damageBonus": 6,
+          "coordinationBonus": 0.12
+        },
+        "name": "Precision grip",
+        "description": "+6 baton damage; smoother grip coordination.",
+        "level": 2
+      },
+      {
+        "id": "relay-grip",
+        "name": "Relay grip",
+        "description": "+4 melee damage and improved coordination.",
+        "level": 2,
+        "drop": true,
+        "value": 6,
+        "role": "Melee precision",
+        "mods": {
+          "damageBonus": 4,
+          "coordinationBonus": 0.08
+        }
+      },
+      {
+        "id": "micro-grip",
+        "name": "Micro-thread manipulators",
+        "description": "+16 melee damage and +12% coordination.",
+        "level": 27,
+        "drop": true,
+        "tier": 2,
+        "rarity": "unique",
+        "value": 29,
+        "mods": {
+          "damageBonus": 16,
+          "coordinationBonus": 0.12
+        }
+      },
+      {
+        "id": "rogue-execution-grip",
+        "name": "Rogue execution grip",
+        "description": "+6 damage and +12% Baton Strike power.",
+        "level": 6,
+        "drop": true,
+        "bossOnly": true,
+        "rarity": "rare",
+        "value": 40,
+        "mods": {
+          "damageBonus": 6,
+          "batonPower": 0.12
+        }
+      },
+      {
+        "id": "retention-hijack-grip",
+        "name": "Retention hijack grip",
+        "description": "+18 damage; reclaimed allies have 25% more integrity.",
+        "level": 30,
+        "drop": true,
+        "bossOnly": true,
+        "rarity": "rare",
+        "value": 80,
+        "mods": {
+          "damageBonus": 18,
+          "hijackHealth": 0.25
+        }
+      }
+    ],
+    "legs": [
+      {
+        "id": "standard",
+        "name": "Standard actuators",
+        "description": "Balanced dash systems.",
+        "level": 1
+      },
+      {
+        "id": "servo",
+        "mods": {
+          "dashCost": 20,
+          "dashRecovery": 2.3,
+          "coordinationBonus": 0.14
+        },
+        "name": "Servo actuators",
+        "description": "Dash uses 20 energy; cooldown 2.3 seconds. Improves movement coordination.",
+        "level": 3
+      },
+      {
+        "id": "efficient",
+        "name": "Efficient actuators",
+        "description": "Dash costs 22 energy with 2.5s recovery.",
+        "level": 2,
+        "drop": true,
+        "value": 7,
+        "role": "Mobility / efficient",
+        "mods": {
+          "dashCost": 22,
+          "dashRecovery": 2.5,
+          "coordinationBonus": 0.06
+        }
+      },
+      {
+        "id": "vector-actuators",
+        "name": "Vector actuators",
+        "description": "Dash costs 16 energy; 1.8 second recovery.",
+        "level": 28,
+        "drop": true,
+        "tier": 2,
+        "rarity": "rare",
+        "value": 34,
+        "mods": {
+          "dashCost": 16,
+          "dashRecovery": 1.8,
+          "coordinationBonus": 0.16
+        }
+      }
+    ],
+    "feet": [
+      {
+        "id": "standard",
+        "name": "Workshop soles",
+        "description": "Original foot assemblies.",
+        "level": 1
+      },
+      {
+        "id": "traction",
+        "mods": {
+          "speedMultiplier": 1.12,
+          "coordinationBonus": 0.08
+        },
+        "name": "Traction soles",
+        "description": "+12% movement speed.",
+        "level": 2
+      },
+      {
+        "id": "runner",
+        "name": "Runner soles",
+        "description": "+6% movement speed.",
+        "level": 1,
+        "drop": true,
+        "value": 4,
+        "role": "Mobility / all setups",
+        "mods": {
+          "speedMultiplier": 1.06
+        }
+      },
+      {
+        "id": "induction-soles",
+        "name": "Induction soles",
+        "description": "+20% movement speed.",
+        "level": 26,
+        "drop": true,
+        "tier": 2,
+        "rarity": "unique",
+        "value": 28,
+        "mods": {
+          "speedMultiplier": 1.2
+        }
+      }
+    ],
+    "weapon": [
+      {
+        "id": "baton",
+        "name": "Cleanup baton",
+        "description": "Three-hit combo and pulse burst.",
+        "level": 1
+      },
+      {
+        "id": "arc",
+        "mods": {
+          "damageBonus": 10,
+          "coordinationBonus": 0.14
+        },
+        "name": "Arc-conductor baton",
+        "description": "+10 damage. Requires Rogue’s processor core. Improves strike coordination.",
+        "level": 1,
+        "core": true
+      },
+      {
+        "id": "patched-baton",
+        "name": "Patched conductor",
+        "description": "+5 melee damage. A recovered baton emitter.",
+        "level": 2,
+        "drop": true,
+        "value": 9,
+        "role": "Melee / conductor",
+        "mods": {
+          "damageBonus": 5
+        }
+      },
+      {
+        "id": "flux-baton",
+        "name": "Flux conductor",
+        "description": "+24 melee damage. Tuned to reclaimed magnetic coils.",
+        "level": 30,
+        "drop": true,
+        "tier": 2,
+        "rarity": "rare",
+        "value": 40,
+        "mods": {
+          "damageBonus": 24,
+          "coordinationBonus": 0.15
+        }
+      },
+      {
+        "id": "long-conductor",
+        "role": "Melee / extended baton",
+        "name": "Long conductor baton",
+        "description": "Extended melee conductor. +12 damage.",
+        "level": 10,
+        "drop": true,
+        "rarity": "improved",
+        "value": 18,
+        "length": 1.25,
+        "mods": {
+          "damageBonus": 12
+        }
+      },
+      {
+        "id": "bus-staff",
+        "role": "Melee / two-handed",
+        "name": "Dual-grip bus staff",
+        "description": "A two-handed heavy conductor. +30 damage; 5% slower movement.",
+        "level": 26,
+        "drop": true,
+        "tier": 2,
+        "rarity": "unique",
+        "value": 28,
+        "length": 1.42,
+        "twoHanded": true,
+        "mods": {
+          "damageBonus": 30,
+          "speedMultiplier": 0.95
+        }
+      },
+      {
+        "id": "payload-packet-emitter",
+        "name": "Payload packet conductor",
+        "description": "+12 damage and +15% Packet Shot power.",
+        "level": 18,
+        "drop": true,
+        "bossOnly": true,
+        "rarity": "rare",
+        "value": 65,
+        "length": 1.15,
+        "mods": {
+          "damageBonus": 12,
+          "packetPower": 0.15
+        }
+      }
+    ]
+  },
+  "bossLoot": {
+    "rogue": {
+      "id": "rogue-execution-grip",
+      "chance": 0.08
+    },
+    "lockout": {
+      "id": "vault-firewall-shell",
+      "chance": 0.1
+    },
+    "payload": {
+      "id": "payload-packet-emitter",
+      "chance": 0.12
+    },
+    "magnatron": {
+      "id": "retention-hijack-grip",
+      "chance": 0.15
+    }
+  },
+  "achievements": [
+    {
+      "id": "first-forty",
+      "title": "First Response",
+      "description": "Defeat 40 intruders. System mites count separately.",
+      "rank": "Bronze",
+      "metric": "kills",
+      "goal": 40
+    },
+    {
+      "id": "two-fifty",
+      "title": "Access Denied",
+      "description": "Defeat 250 intruders.",
+      "rank": "Silver",
+      "metric": "kills",
+      "goal": 250
+    },
+    {
+      "id": "thousand",
+      "title": "Firewall Legend",
+      "description": "Defeat 1,000 intruders.",
+      "rank": "Platinum",
+      "metric": "kills",
+      "goal": 1000
+    },
+    {
+      "id": "level-thirty",
+      "title": "Neural Awakening",
+      "description": "Reach level 30.",
+      "rank": "Bronze",
+      "metric": "level",
+      "goal": 30
+    },
+    {
+      "id": "level-sixty",
+      "title": "Veteran Process",
+      "description": "Reach level 60.",
+      "rank": "Silver",
+      "metric": "level",
+      "goal": 60
+    },
+    {
+      "id": "level-hundred",
+      "title": "Century of Signals",
+      "description": "Reach level 100.",
+      "rank": "Platinum",
+      "metric": "level",
+      "goal": 100
+    },
+    {
+      "id": "collector",
+      "title": "Recovered Company",
+      "description": "Claim the Aggregator.",
+      "rank": "Bronze",
+      "metric": "aggregator",
+      "goal": 1
+    },
+    {
+      "id": "servo-master",
+      "title": "Fast Little Friend",
+      "description": "Reach Servo Drive rank 5.",
+      "rank": "Silver",
+      "metric": "drive",
+      "goal": 5
+    },
+    {
+      "id": "storm-and-spin",
+      "title": "Workshop Graduate",
+      "description": "Install both Socket modules.",
+      "rank": "Silver",
+      "metric": "modules",
+      "goal": 2
+    },
+    {
+      "id": "cache-ready",
+      "title": "Eight to Ignite",
+      "description": "Bank eight stream orbs and unlock Cache Charge.",
+      "rank": "Bronze",
+      "metric": "cache",
+      "goal": 1
+    },
+    {
+      "id": "stream-clear",
+      "title": "Carrier Delivered",
+      "description": "Survive a complete outbound data-stream route.",
+      "rank": "Bronze",
+      "metric": "streamWins",
+      "goal": 1
+    },
+    {
+      "id": "stream-eighty",
+      "title": "Packet Perfectionist",
+      "description": "Collect at least 80% of the blue packet opportunities that can reach you before a full route ends.",
+      "rank": "Platinum",
+      "metric": "streamBest",
+      "goal": 80
+    },
+    {
+      "id": "stream-clean",
+      "title": "Untouched Signal",
+      "description": "Finish the outbound route without taking damage.",
+      "rank": "Platinum",
+      "metric": "streamPerfect",
+      "goal": 1
+    },
+    {
+      "id": "bug-three-hundred",
+      "title": "Debugged",
+      "description": "Purge all three Whiteout nests.",
+      "rank": "Silver",
+      "metric": "whiteout",
+      "goal": 1
+    },
+    {
+      "id": "bug-clean",
+      "title": "Clean Sweep",
+      "description": "Clear all 300 mites in one full run while taking no more than 50% of your starting maximum integrity in total damage. Healing does not erase damage.",
+      "rank": "Platinum",
+      "metric": "whiteoutClean",
+      "goal": 1
+    },
+    {
+      "id": "clean-rogue",
+      "title": "Rogue / Steady Hands",
+      "description": "Defeat Rogue while taking no more than 50% of your starting maximum integrity in total damage during that attempt.",
+      "rank": "Silver",
+      "metric": "clean-rogue",
+      "goal": 1
+    },
+    {
+      "id": "clean-lockout",
+      "title": "Lockout / Steady Hands",
+      "description": "Defeat Lockout while taking no more than 50% of your starting maximum integrity in total damage during that attempt.",
+      "rank": "Silver",
+      "metric": "clean-lockout",
+      "goal": 1
+    },
+    {
+      "id": "clean-payload",
+      "title": "Payload / Steady Hands",
+      "description": "Defeat Payload while taking no more than 50% of your starting maximum integrity in total damage during that attempt.",
+      "rank": "Silver",
+      "metric": "clean-payload",
+      "goal": 1
+    },
+    {
+      "id": "clean-magnatron",
+      "title": "Magnatron / Steady Hands",
+      "description": "Defeat Magnatron while taking no more than 50% of your starting maximum integrity in total damage during that attempt.",
+      "rank": "Silver",
+      "metric": "clean-magnatron",
+      "goal": 1
+    },
+    {
+      "id": "clean-broadcast",
+      "title": "Broadcast Storm / Steady Hands",
+      "description": "Defeat Broadcast Storm while taking no more than 50% of your starting maximum integrity in total damage during that attempt.",
+      "rank": "Silver",
+      "metric": "clean-broadcast",
+      "goal": 1
+    },
+    {
+      "id": "clean-finale",
+      "title": "Atamos / Steady Hands",
+      "description": "Defeat Atamos while taking no more than 50% of your starting maximum integrity in total damage during that attempt.",
+      "rank": "Silver",
+      "metric": "clean-finale",
+      "goal": 1
+    },
+    {
+      "id": "relics",
+      "title": "Four Rare Exceptions",
+      "description": "Own all four boss-exclusive relics, including Aggregator cargo.",
+      "rank": "Platinum",
+      "metric": "relics",
+      "goal": 4
+    },
+    {
+      "id": "quantum",
+      "title": "The Seventh Circle",
+      "description": "Fully synchronize the seventh Quantum circle before the last ground battle.",
+      "rank": "Platinum",
+      "metric": "quantum",
+      "goal": 1
+    },
+    {
+      "id": "final-victory",
+      "title": "A Signal Beyond",
+      "description": "Finish the final encounter and reach the ending.",
+      "rank": "Platinum",
+      "metric": "victory",
+      "goal": 1
+    }
+  ],
+  "ranks": [
+    "Bronze",
+    "Silver",
+    "Platinum"
+  ],
+  "aggregator": {
+    "drive": {
+      "name": "Servo drive",
+      "description": "Faster travel between pickups."
+    },
+    "range": {
+      "name": "Roaming uplink",
+      "description": "Collect farther from Kalbo."
+    },
+    "armor": {
+      "name": "Reinforced bumper",
+      "description": "More integrity and reduced incoming damage."
+    },
+    "sensor": {
+      "name": "Collection scanner",
+      "description": "Detect drops farther away and improve collection reach."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+import * as THREE from 'three';
+export function softEnergyTexture(size=64){const data=new Uint8Array(size*size*4);for(let y=0;y<size;y++)for(let x=0;x<size;x++){const r=Math.hypot((x+.5)/size*2-1,(y+.5)/size*2-1),a=Math.pow(Math.max(0,1-r),2.4);data.set([255,255,255,Math.round(a*255)],(y*size+x)*4);}const t=new THREE.DataTexture(data,size,size);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;}
+export function plasmaMaterial(color=0x168bff,{opacity=1,additive=false}={}){
+ return new THREE.ShaderMaterial({uniforms:{time:{value:0},color:{value:new THREE.Color(color)},opacity:{value:opacity}},transparent:opacity<1||additive,depthWrite:!additive,blending:additive?THREE.AdditiveBlending:THREE.NormalBlending,toneMapped:false,
+ vertexShader:`varying vec3 q;varying vec3 n;varying vec3 eye;void main(){q=position;n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);eye=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
+ fragmentShader:`uniform float time;uniform vec3 color;uniform float opacity;varying vec3 q;varying vec3 n;varying vec3 eye;
+ float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+ float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ void main(){vec3 p=normalize(q);float flow=noise(p*6.+vec3(time*.35,-time*.8,time*.2)),detail=noise(p*15.-time*.55);float veins=pow(max(0.,1.-abs(flow-.5)*8.),7.),fine=pow(max(0.,1.-abs(detail-.5)*13.),10.);float rim=pow(1.-abs(dot(normalize(n),normalize(eye))),2.);float storm=.4+.6*noise(p*3.+time*.25);vec3 c=color*(.30+storm*.55+veins*1.35+fine*.45+rim*.65)+vec3(.25,.55,.62)*veins*.22;gl_FragColor=vec4(c,opacity*(.82+rim*.18));
+ #include <colorspace_fragment>
+ }`});
+}
+export function equipmentEnergyMaterial(){return new THREE.ShaderMaterial({uniforms:{equipmentTime:{value:0},color:{value:new THREE.Color(0x4cd4ff)}},transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false,vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float equipmentTime;uniform vec3 color;varying vec2 v;void main(){float edge=pow(sin(v.y*3.14159),.7),segment=smoothstep(.08,.16,fract(v.x*8.))*smoothstep(.98,.86,fract(v.x*8.)),pulse=pow(.5+.5*cos(v.x*6.28318-equipmentTime*2.),7.);float detail=.5+.5*sin(v.x*100.+equipmentTime*3.);gl_FragColor=vec4(color*(.45+pulse*.7),edge*segment*(.35+pulse*.35+detail*.1));}`});}
+
+export function createMissileImpacts(scene){
+ const root=new THREE.Group();root.name='MissileImpactEffects';scene.add(root);const effects=[],map=softEnergyTexture(),sphere=new THREE.SphereGeometry(1,20,14),ring=new THREE.TorusGeometry(1,.027,6,48);
+ function spawn(event){const friendly=event.type==='packetImpact',color=new THREE.Color(friendly?0x1ba9ff:0xff6b1e),group=new THREE.Group();group.position.set(event.x,event.y??(friendly?.75:.65),event.z);root.add(group);
+  const m=plasmaMaterial(color,{opacity:.82,additive:true}),cloud=new THREE.Mesh(sphere,m);cloud.name='ImpactPlasma';group.add(cloud);
+  const shock=new THREE.Mesh(ring,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));shock.name='ImpactShockwave';shock.rotation.x=-Math.PI/2;group.add(shock);
+  const flash=new THREE.Sprite(new THREE.SpriteMaterial({map,color:friendly?0x8edfff:0xffd086,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));flash.name='ImpactFlash';group.add(flash);
+  const positions=[],velocities=[];for(let i=0;i<32;i++){const a=i*2.39996,s=1.3+(i%5)*.3;positions.push(0,0,0);velocities.push(Math.cos(a)*s,Math.sin(i*5.1)*1.2+.4,Math.sin(a)*s);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));const sparks=new THREE.Points(g,new THREE.PointsMaterial({map,color,size:.10,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));sparks.name='ImpactSparks';sparks.frustumCulled=false;group.add(sparks);effects.push({group,cloud,shock,flash,sparks,velocities,age:0});if(effects.length>30)remove(effects.shift());
+ }
+ function remove(e){root.remove(e.group);e.cloud.material.dispose();e.shock.material.dispose();e.flash.material.dispose();e.sparks.geometry.dispose();e.sparks.material.dispose();}
+ function update(dt,time){for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.age+=dt;const t=e.age/.65;if(t>=1){remove(e);effects.splice(i,1);continue;}e.cloud.scale.setScalar(.08+Math.sin(Math.min(1,t*1.6)*Math.PI*.5)*.58);e.cloud.material.uniforms.time.value=time*2;e.cloud.material.uniforms.opacity.value=.72*(1-t)**1.7;e.shock.scale.setScalar(.10+t*1.4);e.shock.material.opacity=.8*(1-t)**2;e.flash.scale.setScalar(.55+Math.min(1,t*5)*1.1);e.flash.material.opacity=Math.max(0,1-t*4);const p=e.sparks.geometry.attributes.position;for(let j=0;j<p.count;j++)p.setXYZ(j,e.velocities[j*3]*e.age,e.velocities[j*3+1]*e.age-.8*e.age*e.age,e.velocities[j*3+2]*e.age);p.needsUpdate=true;e.sparks.material.opacity=(1-t)**1.5;}}
+ return {spawn,update,root,clear(){for(const e of effects)remove(e);effects.length=0;},dispose(){this.clear();sphere.dispose();ring.dispose();map.dispose();}};
+}

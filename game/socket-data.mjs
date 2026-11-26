@@ -1,0 +1,11 @@
+export const COMPONENTS=Object.freeze({fuse:{name:'Service fuse'},contact:{name:'Contact pins'},coil:{name:'Carrier coil'},bus:{name:'Ground bus'},bearing:{name:'Rotary bearing'},coupler:{name:'Servo coupler'}});
+export const SOCKET=Object.freeze({x:563,z:-600});
+export const SOCKET_ROOMS=Object.freeze([{name:'Speaker Yard',x:558,z:-642,w:30,d:28},{name:'Spare Parts Loop',x:606,z:-642,w:30,d:28}]);
+export const SOCKET_FLOORS=Object.freeze([{name:'Socket’s service bay',x:558,z:-598,w:28,d:26},{x:537,z:-598,w:18,d:7},{x:558,z:-620,w:7,d:20},...SOCKET_ROOMS,{x:582,z:-642,w:22,d:7}]);
+export const SOCKET_OPERATIONS=Object.freeze({
+ repair:{name:'Patch up Socket',bits:0,parts:{fuse:2,contact:4},description:'Restore his repair bus. Socket can then rebuild clean versions of the recovered storm and rotary-drive operations.'},
+ storm:{name:'Storm Relay',bits:120,parts:{coil:3,bus:2},description:'Cast a temporary conductive storm on a hostile group. Strong area damage and slowing make crowded fights much easier. 32 energy · 10s recharge.'},
+ whirl:{name:'Baton Whirlwind',bits:150,parts:{bearing:3,coupler:2},description:'Spin with two batons while moving. Repeated close-range hits and 35% damage reduction for three seconds. 38 energy · 12s recharge.'}
+});
+export function normalizeSocket(raw={}){const components={};for(const id of Object.keys(COMPONENTS)){const n=Math.max(0,Math.min(999,Math.floor(Number(raw.components?.[id])||0)));if(n)components[id]=n;}const met=raw.met===true,repaired=met&&raw.repaired===true;return {met,repaired,components,modules:repaired?[...new Set((Array.isArray(raw.modules)?raw.modules:[]).filter(id=>['storm','whirl'].includes(id)))]:[]};}
+export function operationStatus(socket,bits,id){const op=SOCKET_OPERATIONS[id];if(!op)return {ready:false,reason:'Unknown operation'};if(id==='repair'&&socket.repaired||socket.modules.includes(id))return {ready:false,reason:'Already installed'};if(!socket.met)return {ready:false,reason:'Meet Socket first'};if(id!=='repair'&&!socket.repaired)return {ready:false,reason:'Repair Socket’s service bus first'};if(bits<op.bits)return {ready:false,reason:'Not enough Bits'};if(Object.entries(op.parts).some(([part,n])=>(socket.components[part]||0)<n))return {ready:false,reason:'Recover the missing components'};return {ready:true,reason:'Ready to install'};}

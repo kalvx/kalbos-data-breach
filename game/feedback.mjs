@@ -1,0 +1,27 @@
+import * as THREE from 'three';
+import {enemyKit} from './enemy-kit.mjs';
+import {batchPowerGeometry} from './power-batching.mjs';
+export function createFeedback(){
+ const k=enemyKit('Feedback_TripodPressureEmitter',0xffb44c),{root,body,mesh,box,cyl,plate,pipe,m}=k,olive=m.armor.clone();olive.color.setHex(0x477d70);m.armor.color.setHex(0xa9ab98);m.armor.roughness=.63;const coneMat=new THREE.MeshStandardMaterial({color:0x151c22,metalness:.25,roughness:.52}),amber=new THREE.MeshBasicMaterial({color:0xffb646,toneMapped:false});
+ const chassis=cyl('SpeakerHull',.83,.56,[0,1.02,0],olive);chassis.rotation.x=Math.PI/2;
+ const rim=mesh('BoltedSpeakerRim',new THREE.TorusGeometry(.74,.075,12,64),m.metal,body,[0,1.02,.34]);
+ const speaker=new THREE.Group();speaker.name='MovingDiaphragm';speaker.position.set(0,1.02,.39);body.add(speaker);
+ const profile=[new THREE.Vector2(0,0),new THREE.Vector2(.13,0),new THREE.Vector2(.22,-.07),new THREE.Vector2(.58,.04),new THREE.Vector2(.68,.10)];const membrane=mesh('SculptedSpeakerCone',new THREE.LatheGeometry(profile,64),coneMat,speaker);membrane.rotation.x=Math.PI/2;
+ const cap=mesh('SpeakerDustCap',new THREE.SphereGeometry(.23,28,16),coneMat,speaker,[0,0,.05]);cap.scale.z=.45;
+ for(let i=0;i<6;i++){const ring=mesh('DiaphragmRidge_'+i,new THREE.TorusGeometry(.29+i*.062,.009,5,64),coneMat,speaker,[0,0,.055]);}
+ for(let i=0;i<24;i++)box('ReceiverVent_'+i,.008,.035,.02,[-.18+i*.016,1.88,.424],m.dark);
+ for(let i=0;i<16;i++){const a=i/16*Math.PI*2,bolt=cyl('RimBolt_'+i,.026,.025,[Math.sin(a)*.75,1.02+Math.cos(a)*.75,.42],m.dark);bolt.rotation.x=Math.PI/2;}
+ box('UpperReceiverHood',.75,.19,.59,[0,1.87,.06],olive);box('AmberDisplayRecess',.49,.105,.04,[0,1.88,.38],m.dark);box('AmberReceiverSlit',.41,.049,.025,[0,1.88,.405],amber);
+ const shutters=[];for(const s of [-1,1]){const hinge=new THREE.Group();hinge.name='SpeakerShutterHinge_'+s;hinge.position.set(s*.74,1.18,.32);body.add(hinge);const shell=plate('HingedHornShield_'+s,[[0,-.45],[s*.35,-.3],[s*.46,.48],[s*.20,.88],[-s*.10,.57]],.13,[0,0,0],m.armor,hinge);const inset=plate('HornShieldInset_'+s,[[s*.04,-.30],[s*.25,-.18],[s*.32,.43],[s*.16,.65]],.03,[0,0,.09],coneMat,hinge);const motor=cyl('ShutterMotor_'+s,.12,.34,[0,.18,0],m.metal,hinge);shutters.push(hinge);}
+ plate('LowerHazardShield',[[-.6,0],[.6,0],[.42,-.29],[0,-.42],[-.42,-.29]],.18,[0,.35,.48],m.armor);for(let i=0;i<5;i++){const stripe=box('HazardStripe_'+i,.10,.19,.025,[-.38+i*.18,.18,.59],new THREE.MeshStandardMaterial({color:0xc5a25a,metalness:.5,roughness:.5}));stripe.rotation.z=-.45;}
+ box('AmplifierCabinet',1.16,.94,.43,[0,1.11,-.48],m.dark);for(let i=0;i<11;i++)box('AmplifierCoolingFin_'+i,.055,.84,.54,[-.5+i*.1,1.1,-.50],m.metal);pipe('CoiledSignalCable',[[-.65,1.39,-.28],[-.96,1.15,-.22],[-.95,.83,-.52],[-.57,.75,-.65]],.065,m.dark);
+ const legs=[];for(let i=0;i<3;i++){const a=i/3*Math.PI*2,leg=new THREE.Group();leg.rotation.y=a;body.add(leg);legs.push(leg);const top=[.5,.64,0],knee=[.92,.32,0],ankle=[1.16,.13,.12];for(const [name,from,to,r]of [['Upper',top,knee,.11],['Piston',knee,ankle,.065]]){const link=cyl(name+'Leg_'+i,r,1,[0,0,0],m.metal,leg);k.fit(link,from,to);}const spring=cyl('LegSpring_'+i,.14,.40,[.87,.35,.015],m.dark,leg);spring.rotation.z=-.8;for(let j=0;j<6;j++){const ring=mesh('SpringRing_'+i+'_'+j,new THREE.TorusGeometry(.14,.018,6,16),m.metal,leg,[.74+j*.044,.50-j*.044,.015]);ring.rotation.x=Math.PI/2;ring.rotation.z=-.8;}cyl('FootPad_'+i,.26,.10,[1.18,.075,.13],m.dark,leg);box('FootArmor_'+i,.39,.07,.37,[1.18,.145,.13],m.armor,leg);}
+ batchPowerGeometry(speaker);batchPowerGeometry(body);for(const leg of legs)batchPowerGeometry(leg);
+ return {root,body,materials:m,parts:k.parts,update(e,t=0){root.scale.setScalar(1);const dead=e.hp<=0,warning=e.state==='windup',strike=e.state==='strike';body.rotation.z=dead?.7:Math.sin((e.phase||0)*.5)*.015;body.position.y=dead?-.35:0;speaker.position.z=.39+(strike?Math.sin(t*95)*.045:warning?Math.sin(t*35)*.009:0);for(let i=0;i<2;i++)shutters[i].rotation.y=(i===0?1:-1)*(warning||strike?.75:.2);for(const [i,l]of legs.entries())l.rotation.x=!dead&&e.state==='chase'?Math.sin((e.phase||0)+i*2.1)*.075:0;amber.color.setHex(strike?0xffeea2:0xffb646);m.armor.emissive.setHex(e.flash>0?0xffb56b:0);m.armor.emissiveIntensity=e.flash>0?.35:0;},dispose(){olive.dispose();coneMat.dispose();amber.dispose();}};
+}
+export function stepFeedback(w,e,dt,p,clear){e.timer+=dt;e.phase+=dt*5;if(e.stagger>0){e.stagger=Math.max(0,e.stagger-dt);if(!e.stagger){e.state='recover';e.timer=0;}return;}const dx=p.x-e.x,dz=p.z-e.z,d=Math.hypot(dx,dz)||1;
+ if(e.state==='chase'||e.state==='idle'){e.yaw=Math.atan2(dx,dz);const speed=e.snared>0?1:2.1;if(d>5)w.moveBody(e,dx/d*speed*dt,dz/d*speed*dt,.5);if(d<8.5&&e.timer>.8&&clear(e,p,w.arena)){e.state='windup';e.timer=0;e.windup=1.05;e.dx=dx/d;e.dz=dz/d;e.hit=false;w.emit('feedbackWindup',{x:e.x,z:e.z});}}
+ else if(e.state==='windup'){if(e.timer<e.windup-.32){e.dx=dx/d;e.dz=dz/d;e.yaw=Math.atan2(e.dx,e.dz);}if(e.timer>=e.windup){e.state='strike';e.timer=0;w.emit('feedbackBlast',{x:e.x,z:e.z,yaw:e.yaw});}}
+ else if(e.state==='strike'){const facing=(dx*e.dx+dz*e.dz)/d;if(!e.hit&&e.timer>.06&&d<8&&facing>Math.cos(.65)&&clear(e,p,w.arena)){e.hit=true;if(w.hurt(Math.round(w.maxHP*.12),e,p)){w.moveBody(p,e.dx*3.4,e.dz*3.4,.48);w.stun=Math.max(w.stun,.24);w.emit('feedbackKnockback',{x:p.x,z:p.z});}}if(e.timer>.36){e.state='recover';e.timer=0;}}
+ else if(e.state==='recover'&&e.timer>1.55){e.state='chase';e.timer=0;}
+}
