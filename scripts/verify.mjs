@@ -8,3 +8,5 @@ for(const f of ['assets/game-preview.mp4','assets/kalbo-hero.png','assets/mindsp
 assert.ok(SPOILERS[0].body.includes('Nexus is Uplink')&&SPOILERS[0].body.includes('Core is Socket'));
 for(const card of ENEMIES)for(const field of ['name','role','area','attack','damage','counter','air','source','model'])assert.ok(card[field],card.id+' missing '+field);
 console.log('PASS: complete game data, seven valid builds, 20 unique enemies, boss loot references, '+modules+' self-contained modules, media, license and isolated story spoilers.');
+
+const releases=JSON.parse(fs.readFileSync('data/releases.json','utf8'));assert.equal(releases.patch.build,'1.0.25');assert.equal(releases.patch.bytes,2603997);assert.match(releases.patch.url,/1P3Qbwpvmv7ZZzBhWHgibiqCgteTPe57D/);assert.match(releases.patch.sha256,/^[a-f0-9]{64}$/);assert.ok(SECTIONS.some(s=>s[0]==='downloads'));assert.ok(releases.patch.notes.length>=8);console.log('PASS: demo and cumulative patch download metadata and release notes.');
