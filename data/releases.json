@@ -3,22 +3,15 @@
     "url": "https://drive.google.com/file/d/1Wl9WTbWT4lNOiZQQnQAER_DpKonM8HOD/view?usp=drive_link",
     "build": "1.0.26",
     "bytes": 947513369,
-    "sha256": "22eba741b627da7eefc5022339898dd8458ca90afc17969b639682d23212b2ef"
-  },
-  "patch": {
-    "build": "1.0.26",
-    "date": "2026-11-27",
-    "url": "https://drive.google.com/file/d/1Rr1mvk11QEwypDKoZ3zk_AybK4onCdUP/view?usp=drive_link",
-    "filename": "Kalbos-Data-Breach-Demo-1.0-Equipment-Patch.exe",
-    "bytes": 2606546,
-    "sha256": "bcb0b12ec36c8a7589d9410ef85f5566a0026ee28bcc1918936c7fc4bf91f916",
+    "sha256": "22eba741b627da7eefc5022339898dd8458ca90afc17969b639682d23212b2ef",
+    "filename": "Kalbos-Data-Breach-Demo-1.0-Setup.exe",
     "notes": [
       "17 new specialist items can boost learned skills beyond trained rank 5 without spending extra skill points.",
       "Larger 3D equipment portraits, clearer rarity colors and actual gear drops that settle naturally on the floor.",
       "A one-time equipment tutorial for existing and new characters; replay it using Equipment help.",
       "RAM Optimize gear: choose Defense, Damage or Skill ranks, preview the swaps, then confirm. Uses only gear you own and can equip. R3 opens it in RAM.",
       "Free jump on Space or unmodified RB, without a hotbar slot or energy cost. Z is the separate keyboard Dash shortcut. Flight and Cache Charge controls remain available.",
-      "Magnatron\u2019s four rear blocks light and ping as you land on them. Complete all four within 10 seconds for a 20-second magnetic shutdown, a 12% boss-health hit and 40% extra damage during the shutdown. Two uses per attempt; 15-second recharge afterward.",
+      "Magnatron’s four rear blocks light and ping as you land on them. Complete all four within 10 seconds for a 20-second magnetic shutdown, a 12% boss-health hit and 40% extra damage during the shutdown. Two uses per attempt; 15-second recharge afterward.",
       "Options now includes a saved Fog and steam checkbox, including the data stream. Fog is visual and does not create collision barriers.",
       "Cumulative package includes the earlier controller updates and preserves existing saves.",
       "The first free Aggregator gift automatically focuses Claim. Press A / Cross to obtain it; D-pad navigates the terminal and B closes it.",
@@ -27,9 +20,9 @@
     ]
   },
   "prepared": {
-    "build": "1.0.28",
+    "build": "1.0.30",
     "date": "2026-11-27",
-    "status": "Prepared; download upload pending",
+    "status": "Complete setup ready; download upload pending",
     "notes": [
       "Routine field guidance stays nonblocking, even with manual story advance. Uplink uses quieter captions, with brief node sounds at selected moments. Original recordings remain in the passage log.",
       "Blocking story scenes give 1.25 seconds of protected recovery, clearing stun and knockdown without refilling health.",
@@ -39,7 +32,13 @@
       "Payload coolant valves: interact with both within 12 seconds for 10% boss-health damage, hazard clearing and 8 seconds of disruption with 25% extra incoming damage. Two uses per attempt, 20-second recharge after the disruption.",
       "Final arena signal breakers: interact with all three within 14 seconds for 8% boss-health damage and the same 8-second counter window. Two uses per contact, 22-second recharge afterward. Authored finale health gates remain intact.",
       "Clearer boss attack warnings identify the incoming move and show its windup. Final-boss impacts, attack lanes and danger radii also receive 3D warnings.",
-      "Includes the earlier upright Whirlwind fix, larger boss-only exhaust and sustained full-Quantum plasma aura, plus battle/cinematic pause and resume fixes."
-    ]
+      "Includes the earlier upright Whirlwind fix, larger boss-only exhaust and sustained full-Quantum plasma aura, plus battle/cinematic pause and resume fixes.",
+      "Both supplied finale cinematics and their soundtracks are included: Signal Fracture at the first ally-fall transition, and Quantum Landing after the successful aerial pursuit before the last ground fight.",
+      "Quantum Landing retains its 45 seconds of picture, trims the blank export tail and fades the music at the handoff. Timed story captions retain the approved awakening passages.",
+      "Use the same complete Thanksgiving Demo setup for a fresh installation or an update. Close the game and choose the existing folder containing Kalbo Demo.exe to preserve characters, equipment and achievements. No separate patch is required."
+    ],
+    "filename": "Kalbos-Data-Breach-Demo-1.0-Setup.exe",
+    "bytes": 1125516399,
+    "sha256": "d3e6316a986246b64cae44dbcc8d483440b09a15d561f5c210d8f2c1808a2bc7"
   }
 }

@@ -45,4 +45,4 @@ The supplied download button points to the user’s Google Drive demo link; file
 
 Original game identity, story, art, models and music belong to their respective creator/rights holders; this repository does not grant reuse rights to the game assets. Site/game creator credit: Kalvin W. / Kalvx. Three.js is included under the MIT License; its notice is at `game/vendor/three/LICENSE`. Display fonts are Barlow Condensed and DM Sans, loaded from Google Fonts with local system fallbacks.
 
-Combat guide 1.0.28 includes lifesteal and optional Payload/finale counter mechanics. `data/releases.json` keeps the published 1.0.26 download checksums separate from prepared 1.0.28 notes until the owner replaces the Drive packages.
+Combat guide 1.0.28 includes lifesteal and optional Payload/finale counter mechanics. `data/releases.json` keeps the published 1.0.26 download checksums separate from prepared complete 1.0.30 setup notes until the owner replaces the Drive download. The wiki offers one full installer and no separate patch link.
