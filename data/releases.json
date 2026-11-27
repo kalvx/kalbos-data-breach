@@ -1,9 +1,9 @@
 {
   "demo": {
     "url": "https://drive.google.com/file/d/1Wl9WTbWT4lNOiZQQnQAER_DpKonM8HOD/view?usp=drive_link",
-    "build": "1.0.26",
-    "bytes": 947513369,
-    "sha256": "22eba741b627da7eefc5022339898dd8458ca90afc17969b639682d23212b2ef",
+    "build": "1.0.30",
+    "bytes": 1125516399,
+    "sha256": "d3e6316a986246b64cae44dbcc8d483440b09a15d561f5c210d8f2c1808a2bc7",
     "filename": "Kalbos-Data-Breach-Demo-1.0-Setup.exe",
     "notes": [
       "17 new specialist items can boost learned skills beyond trained rank 5 without spending extra skill points.",
@@ -16,14 +16,7 @@
       "Cumulative package includes the earlier controller updates and preserves existing saves.",
       "The first free Aggregator gift automatically focuses Claim. Press A / Cross to obtain it; D-pad navigates the terminal and B closes it.",
       "Stronger rarity-colored gear foregrounds make Basic, Improved, Unique and Rare equipment easier to distinguish.",
-      "Selected and equipped items show bonuses side by side, with explicit green gains and red losses in character totals. Selecting an item brings its comparison into view."
-    ]
-  },
-  "prepared": {
-    "build": "1.0.30",
-    "date": "2026-11-27",
-    "status": "Complete setup ready; download upload pending",
-    "notes": [
+      "Selected and equipped items show bonuses side by side, with explicit green gains and red losses in character totals. Selecting an item brings its comparison into view.",
       "Routine field guidance stays nonblocking, even with manual story advance. Uplink uses quieter captions, with brief node sounds at selected moments. Original recordings remain in the passage log.",
       "Blocking story scenes give 1.25 seconds of protected recovery, clearing stun and knockdown without refilling health.",
       "Siphon-thread manipulators: level 22 hands, +12 melee damage and 6% lifesteal. Payload-exclusive 18% drop.",
@@ -37,8 +30,6 @@
       "Quantum Landing retains its 45 seconds of picture, trims the blank export tail and fades the music at the handoff. Timed story captions retain the approved awakening passages.",
       "Use the same complete Thanksgiving Demo setup for a fresh installation or an update. Close the game and choose the existing folder containing Kalbo Demo.exe to preserve characters, equipment and achievements. No separate patch is required."
     ],
-    "filename": "Kalbos-Data-Breach-Demo-1.0-Setup.exe",
-    "bytes": 1125516399,
-    "sha256": "d3e6316a986246b64cae44dbcc8d483440b09a15d561f5c210d8f2c1808a2bc7"
+    "date": "2026-11-27"
   }
 }
