@@ -1,2 +1,3 @@
 export const BOSS_LOOT=Object.freeze({rogue:{id:'rogue-execution-grip',chance:.08},lockout:{id:'vault-firewall-shell',chance:.10},payload:{id:'payload-packet-emitter',chance:.12},magnatron:{id:'retention-hijack-grip',chance:.15}});
-export function dropBossLoot(w,e){const drop=BOSS_LOOT[e.kind];if(!drop||w.random()>=drop.chance)return false;w.drops.push({id:++w.serial,type:'item',itemId:drop.id,x:e.x+.8,z:e.z+.4,value:1,age:0});return true;}
+export const BOSS_UNIQUES=Object.freeze({payload:{id:'siphon-grip',chance:.18},magnatron:{id:'recovery-shell',chance:.16}});
+export function dropBossLoot(w,e){const base=BOSS_LOOT[e.kind],unique=BOSS_UNIQUES[e.kind];if(!base&&!unique)return false;const roll=w.random(),item=base&&roll<base.chance?base.id:unique&&roll<(base?.chance||0)+unique.chance?unique.id:null;if(!item)return false;w.drops.push({id:++w.serial,type:'item',itemId:item,x:e.x+.8,z:e.z+.4,value:1,age:0});return true;}

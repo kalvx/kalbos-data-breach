@@ -25,5 +25,21 @@
       "Stronger rarity-colored gear foregrounds make Basic, Improved, Unique and Rare equipment easier to distinguish.",
       "Selected and equipped items show bonuses side by side, with explicit green gains and red losses in character totals. Selecting an item brings its comparison into view."
     ]
+  },
+  "prepared": {
+    "build": "1.0.28",
+    "date": "2026-11-27",
+    "status": "Prepared; download upload pending",
+    "notes": [
+      "Routine field guidance stays nonblocking, even with manual story advance. Uplink uses quieter captions, with brief node sounds at selected moments. Original recordings remain in the passage log.",
+      "Blocking story scenes give 1.25 seconds of protected recovery, clearing stun and knockdown without refilling health.",
+      "Siphon-thread manipulators: level 22 hands, +12 melee damage and 6% lifesteal. Payload-exclusive 18% drop.",
+      "Recovery-loop shell: level 36 armor, +70 maximum integrity and 3% lifesteal. Magnatron-exclusive 16% drop.",
+      "Lifesteal converts actual player damage, capped at 8% equipped rate, 2% maximum integrity per hit and 4% per second. Ally and battlefield-trigger damage do not heal you; healing never erases achievement damage.",
+      "Payload coolant valves: interact with both within 12 seconds for 10% boss-health damage, hazard clearing and 8 seconds of disruption with 25% extra incoming damage. Two uses per attempt, 20-second recharge after the disruption.",
+      "Final arena signal breakers: interact with all three within 14 seconds for 8% boss-health damage and the same 8-second counter window. Two uses per contact, 22-second recharge afterward. Authored finale health gates remain intact.",
+      "Clearer boss attack warnings identify the incoming move and show its windup. Final-boss impacts, attack lanes and danger radii also receive 3D warnings.",
+      "Includes the earlier upright Whirlwind fix, larger boss-only exhaust and sustained full-Quantum plasma aura, plus battle/cinematic pause and resume fixes."
+    ]
   }
 }

@@ -181,6 +181,75 @@
           "armorBonus": 45,
           "firewallPower": 0.12
         }
+      },
+      {
+        "id": "resonance-shell",
+        "name": "Resonance shell",
+        "level": 12,
+        "rarity": "improved",
+        "value": 22,
+        "mods": {
+          "armorBonus": 28
+        },
+        "ranks": {
+          "pulse": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "description": "+28 integrity. +1 Pulse rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Pulse"
+      },
+      {
+        "id": "prism-firewall-shell",
+        "name": "Prism firewall shell",
+        "level": 32,
+        "rarity": "rare",
+        "value": 58,
+        "mods": {
+          "armorBonus": 60,
+          "firewallPower": 0.08
+        },
+        "ranks": {
+          "firewall": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+60 integrity; +8% Firewall efficiency. +1 Firewall rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Firewall"
+      },
+      {
+        "id": "storm-cage",
+        "name": "Storm cage cuirass",
+        "level": 42,
+        "rarity": "unique",
+        "value": 76,
+        "mods": {
+          "armorBonus": 85
+        },
+        "ranks": {
+          "storm": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+85 integrity. +1 Storm Relay rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Storm Relay"
+      },
+      {
+        "id": "recovery-shell",
+        "name": "Recovery-loop shell",
+        "description": "+70 maximum integrity. 3% lifesteal from damage you deal. Magnatron-exclusive unique.",
+        "level": 36,
+        "drop": true,
+        "bossOnly": true,
+        "tier": 2,
+        "rarity": "unique",
+        "value": 100,
+        "mods": {
+          "armorBonus": 70,
+          "lifeSteal": 0.03
+        }
       }
     ],
     "hands": [
@@ -254,6 +323,75 @@
           "damageBonus": 18,
           "hijackHealth": 0.25
         }
+      },
+      {
+        "id": "packet-gauntlets",
+        "name": "Packet-focus gauntlets",
+        "level": 22,
+        "rarity": "rare",
+        "value": 48,
+        "mods": {
+          "damageBonus": 10,
+          "packetPower": 0.08
+        },
+        "ranks": {
+          "packet": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "description": "+10 melee damage; +8% Packet Shot power. +1 Packet Shot rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Packet Shot"
+      },
+      {
+        "id": "snare-manipulators",
+        "name": "Snare-weaver manipulators",
+        "level": 34,
+        "rarity": "unique",
+        "value": 62,
+        "mods": {
+          "damageBonus": 15
+        },
+        "ranks": {
+          "trap": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+15 melee damage. +1 Snare Grid rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Snare Grid"
+      },
+      {
+        "id": "whirl-bearings",
+        "name": "Whirl-drive gauntlets",
+        "level": 44,
+        "rarity": "rare",
+        "value": 82,
+        "mods": {
+          "damageBonus": 22
+        },
+        "ranks": {
+          "whirl": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+22 melee damage. +1 Baton Whirlwind rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Baton Whirlwind"
+      },
+      {
+        "id": "siphon-grip",
+        "name": "Siphon-thread manipulators",
+        "description": "+12 melee damage. 6% lifesteal from damage you deal. Payload-exclusive unique.",
+        "level": 22,
+        "drop": true,
+        "bossOnly": true,
+        "tier": 2,
+        "rarity": "unique",
+        "value": 72,
+        "mods": {
+          "damageBonus": 12,
+          "lifeSteal": 0.06
+        }
       }
     ],
     "legs": [
@@ -302,6 +440,63 @@
           "dashRecovery": 1.8,
           "coordinationBonus": 0.16
         }
+      },
+      {
+        "id": "dash-capacitors",
+        "name": "Dash capacitor actuators",
+        "level": 16,
+        "rarity": "improved",
+        "value": 30,
+        "mods": {
+          "dashCost": 21,
+          "dashRecovery": 2.4
+        },
+        "ranks": {
+          "dash": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "description": "21 dash energy; 2.4s dash recharge. +1 Dash rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Dash"
+      },
+      {
+        "id": "vault-pistons",
+        "name": "Vault piston greaves",
+        "level": 38,
+        "rarity": "rare",
+        "value": 68,
+        "mods": {
+          "armorBonus": 20,
+          "dashCost": 18,
+          "dashRecovery": 2.1
+        },
+        "ranks": {
+          "vault": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+20 integrity; 18 dash energy; 2.1s dash recharge. +1 Vault Strike rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Vault Strike"
+      },
+      {
+        "id": "vector-frame",
+        "name": "Vector overdrive frame",
+        "level": 54,
+        "rarity": "unique",
+        "value": 110,
+        "mods": {
+          "dashCost": 16,
+          "dashRecovery": 1.8
+        },
+        "ranks": {
+          "flight": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "16 dash energy; 1.8s dash recharge. +1 Vector Weave rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Vector Weave"
       }
     ],
     "feet": [
@@ -345,6 +540,60 @@
         "mods": {
           "speedMultiplier": 1.2
         }
+      },
+      {
+        "id": "weave-soles",
+        "name": "Weave grav-boots",
+        "level": 40,
+        "rarity": "unique",
+        "value": 72,
+        "mods": {
+          "speedMultiplier": 1.18
+        },
+        "ranks": {
+          "flight": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+18% movement speed. +1 Vector Weave rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Vector Weave"
+      },
+      {
+        "id": "cache-stabilizers",
+        "name": "Cache stabilizer boots",
+        "level": 46,
+        "rarity": "rare",
+        "value": 86,
+        "mods": {
+          "speedMultiplier": 1.16
+        },
+        "ranks": {
+          "cache": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+16% movement speed. +1 Cache Charge rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Cache Charge"
+      },
+      {
+        "id": "cascade-treads",
+        "name": "Cascade relay treads",
+        "level": 50,
+        "rarity": "rare",
+        "value": 96,
+        "mods": {
+          "speedMultiplier": 1.2
+        },
+        "ranks": {
+          "cascade": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+20% movement speed. +1 Data Cascade rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Data Cascade"
       }
     ],
     "weapon": [
@@ -436,9 +685,108 @@
           "damageBonus": 12,
           "packetPower": 0.15
         }
+      },
+      {
+        "id": "harmonic-baton",
+        "name": "Harmonic conductor baton",
+        "level": 24,
+        "rarity": "rare",
+        "value": 54,
+        "length": 1.18,
+        "mods": {
+          "damageBonus": 20
+        },
+        "ranks": {
+          "baton": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "description": "+20 melee damage. +1 Baton Strike rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Baton Strike"
+      },
+      {
+        "id": "storm-tuning-staff",
+        "name": "Storm tuning staff",
+        "level": 48,
+        "rarity": "unique",
+        "value": 96,
+        "length": 1.38,
+        "twoHanded": true,
+        "mods": {
+          "damageBonus": 32
+        },
+        "ranks": {
+          "storm": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+32 melee damage. +1 Storm Relay rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Storm Relay"
+      },
+      {
+        "id": "wreck-relay-conductor",
+        "name": "Wreck relay conductor",
+        "level": 52,
+        "rarity": "rare",
+        "value": 108,
+        "length": 1.26,
+        "mods": {
+          "damageBonus": 34
+        },
+        "ranks": {
+          "detonate": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+34 melee damage. +1 Wreck Relay rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Wreck Relay"
+      },
+      {
+        "id": "reclaimer-staff",
+        "name": "Reclaimer bus staff",
+        "level": 56,
+        "rarity": "unique",
+        "value": 124,
+        "length": 1.42,
+        "twoHanded": true,
+        "mods": {
+          "damageBonus": 36,
+          "hijackHealth": 0.15
+        },
+        "ranks": {
+          "reboot": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+36 melee damage; +15% ally integrity. +1 Handshake Hijack rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Handshake Hijack"
+      },
+      {
+        "id": "quantum-conductor",
+        "name": "Quantum lattice conductor",
+        "level": 70,
+        "rarity": "rare",
+        "value": 170,
+        "length": 1.3,
+        "mods": {
+          "damageBonus": 44
+        },
+        "ranks": {
+          "baton": 1,
+          "packet": 1
+        },
+        "drop": true,
+        "specialist": true,
+        "tier": 2,
+        "description": "+44 melee damage. +1 Baton Strike rank; +1 Packet Shot rank. Equipment ranks can exceed 5 on learned skills.",
+        "role": "Skill specialist / Baton Strike + Packet Shot"
       }
     ]
   },
+  "build": "1.0.28",
   "bossLoot": {
     "rogue": {
       "id": "rogue-execution-grip",
@@ -455,6 +803,16 @@
     "magnatron": {
       "id": "retention-hijack-grip",
       "chance": 0.15
+    }
+  },
+  "bossUniques": {
+    "payload": {
+      "id": "siphon-grip",
+      "chance": 0.18
+    },
+    "magnatron": {
+      "id": "recovery-shell",
+      "chance": 0.16
     }
   },
   "achievements": [
