@@ -45,6 +45,8 @@ The supplied download button points to the user’s Google Drive demo link; file
 
 Original game identity, story, art, models and music belong to their respective creator/rights holders; this repository does not grant reuse rights to the game assets. Site/game creator credit: Kalvin W. / Kalvx. Three.js is included under the MIT License; its notice is at `game/vendor/three/LICENSE`. Display fonts are Barlow Condensed and DM Sans, loaded from Google Fonts with local system fallbacks.
 
-Combat guide 1.0.28 includes lifesteal and optional Payload/finale counter mechanics. The public download is the complete Thanksgiving Demo setup, internal build 1.0.31, including both supplied finale cinematics. `data/releases.json` records its verified public file size and local SHA-256. New and existing players use the same full installer; the wiki has no separate patch download.
+Combat guide 1.0.28 includes lifesteal and optional Payload/finale counter mechanics. The public download is the complete Thanksgiving Demo setup, internal build 1.0.37, including both supplied finale cinematics. `data/releases.json` records the verified Drive file size and the matching local installer SHA-256. New and existing players use the same full installer; the wiki has no separate patch download.
 
 Guide 1.0.33 uses the same createGearModel, gearStyle and gearPortrait modules as the current game for all 46 gear cards. They load only when near the viewport and share one renderer. Line icons remain as a fallback if 3D rendering is unavailable. Controller reference includes Aggregator quick call and Neural Architecture navigation.
+
+Release 1.0.37 includes the current ring visuals and sounds, boss exhaust/aura scaling, and level-matched cinematic voice replacements with synchronized captions. The public Drive file size was verified as 1,085,152,557 bytes on 27 November 2026.

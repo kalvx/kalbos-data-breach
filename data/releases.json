@@ -1,9 +1,9 @@
 {
   "demo": {
     "url": "https://drive.google.com/file/d/1Wl9WTbWT4lNOiZQQnQAER_DpKonM8HOD/view?usp=drive_link",
-    "build": "1.0.31",
-    "bytes": 1125522277,
-    "sha256": "79a18d7180b2697fd821e420c5667bbf472c755c67bfb4ac74a2ac3d4842cde0",
+    "build": "1.0.37",
+    "bytes": 1085152557,
+    "sha256": "cd5e7efbefba3c1a0e99eabbc28ff85515f7836ec58c84e653b918eaba51a1c4",
     "filename": "Kalbos-Data-Breach-Demo-1.0-Setup.exe",
     "notes": [
       "The final battle now shifts through Ember Foundry, Ion Tide, Tempest Fracture and Gravity Well, with stronger contrast for combat effects.",
@@ -13,7 +13,7 @@
       "A one-time equipment tutorial for existing and new characters; replay it using Equipment help.",
       "RAM Optimize gear: choose Defense, Damage or Skill ranks, preview the swaps, then confirm. Uses only gear you own and can equip. R3 opens it in RAM.",
       "Free jump on Space or unmodified RB, without a hotbar slot or energy cost. Z is the separate keyboard Dash shortcut. Flight and Cache Charge controls remain available.",
-      "Magnatronâ€™s four rear blocks light and ping as you land on them. Complete all four within 10 seconds for a 20-second magnetic shutdown, a 12% boss-health hit and 40% extra damage during the shutdown. Two uses per attempt; 15-second recharge afterward.",
+      "Magnatron's four rear blocks light and ping as you land on them. Complete all four within 10 seconds for a 20-second magnetic shutdown, a 12% boss-health hit and 40% extra damage during the shutdown. Two uses per attempt; 15-second recharge afterward.",
       "Options now includes a saved Fog and steam checkbox, including the data stream. Fog is visual and does not create collision barriers.",
       "Cumulative package includes the earlier controller updates and preserves existing saves.",
       "The first free Aggregator gift automatically focuses Claim. Press A / Cross to obtain it; D-pad navigates the terminal and B closes it.",
@@ -30,23 +30,18 @@
       "Includes the earlier upright Whirlwind fix, larger boss-only exhaust and sustained full-Quantum plasma aura, plus battle/cinematic pause and resume fixes.",
       "Both supplied finale cinematics and their soundtracks are included: Signal Fracture at the first ally-fall transition, and Quantum Landing after the successful aerial pursuit before the last ground fight.",
       "Quantum Landing retains its 45 seconds of picture, trims the blank export tail and fades the music at the handoff. Timed story captions retain the approved awakening passages.",
-      "Use the same complete Thanksgiving Demo setup for a fresh installation or an update. Close the game and choose the existing folder containing Kalbo Demo.exe to preserve characters, equipment and achievements. No separate patch is required."
-    ],
-    "date": "2026-11-27"
-  },
-  "next": {
-    "build": "1.0.33",
-    "bytes": 1125665151,
-    "sha256": "d7a435bce19480efba4caaf2501c714e3243965ca1b34131e06119f799eec349",
-    "filename": "Kalbos-Data-Breach-Demo-1.0-Setup.exe",
-    "status": "awaiting-upload",
-    "notes": [
+      "Use the same complete Thanksgiving Demo setup for a fresh installation or an update. Close the game and choose the existing folder containing Kalbo Demo.exe to preserve characters, equipment and achievements. No separate patch is required.",
       "Packet Shot and every assigned hotbar skill follow the chosen slot, including slot 2. Flight has a distinct icon, and Neural hotbar sockets show the assigned skill name. Field ring hits use the same expanding hoop and radial sparks as the Weave chase.",
       "Compact RAM equipment cells and a smaller 3D avatar preview, retaining actual rendered gear.",
       "D-pad Left / H quick-calls Aggregator; View / Back from RAM opens Neural Architecture, with D-pad skill selection, Y upgrades and X hotbar assignment.",
       "Movement can recover from an existing prop overlap without opening closed gates or changing progression.",
-      "Short randomized ring launch/impact sounds, Atamos electric orb whooshes, trap-placement sound, and timed electrical effects in both supplied films.",
-      "Sound-effect contributors are included in the end credits. One complete setup contains the entire game and every update; no patch is needed."
-    ]
+      "Short randomized ring launch/impact sounds, electrical attack sounds, trap-placement sound, and timed electrical effects in both supplied films.",
+      "Sound-effect contributors are included in the end credits. One complete setup contains the entire game and every update; no patch is needed.",
+      "Enemy Hijack and the playable New Game+ version use clearly defined red Packet Shot rings, with randomized, shortened metallic launch sounds and impact effects. Kalbo retains his own cyan rings and sound set.",
+      "Large enemy Hijack has larger exhaust flames and a stronger aura scaled to his body; the playable version keeps its smaller proportions.",
+      "Signal Fracture now includes the supplied full voice transition and replacement closing line, with dialogue loudness matched to the surrounding speech. A brief hold preserves the complete delivery; captions and later sound effects move together.",
+      "The matching original 3D fallback dialogue passages also use the updated recordings. Both supplied cinematics and all earlier fixes are included in this complete installer."
+    ],
+    "date": "2026-11-27"
   }
 }
