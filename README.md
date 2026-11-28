@@ -22,7 +22,7 @@ Enemy and companion profiles show their 3D models directly below the description
 - `export-data.mjs`: regenerate that data from the **copied** game modules with `node export-data.mjs`. This does not read live saves or modify the game.
 - `app.mjs`: wiki renderer, search, filters, audio, spoiler gate and view switch.
 - `scene.mjs`: website-only camera, hotspots, workshop cutaway and inspectable models.
-- `game/`: isolated geometry/data modules copied from Demo 1.0, with equipment data refreshed through build 1.0.28. These are regular copies, not symlinks or live imports from another drive folder.
+- `game/`: isolated geometry/data modules copied from Demo 1.0, with equipment data and 3D gear portraits verified against build 1.0.33. These are regular copies, not symlinks or live imports from another drive folder.
 - `assets/`: supplied artwork, compressed game-preview video, music and ambience. Replace `game-preview.mp4` with your future trailer when ready.
 
 Strategies are suggestions, not claims of an optimal or unbeatable build. Enemy attack numbers show raw damage/formulas. Equipment, shielding, encounter variants and NG+ can change the result. Do not describe all blue targets as mandatory: the outbound route is 65-second survival, eight banked blue orbs unlock Cache Charge, and the finale chase is damage-gated rather than time-gated.
@@ -46,3 +46,5 @@ The supplied download button points to the user’s Google Drive demo link; file
 Original game identity, story, art, models and music belong to their respective creator/rights holders; this repository does not grant reuse rights to the game assets. Site/game creator credit: Kalvin W. / Kalvx. Three.js is included under the MIT License; its notice is at `game/vendor/three/LICENSE`. Display fonts are Barlow Condensed and DM Sans, loaded from Google Fonts with local system fallbacks.
 
 Combat guide 1.0.28 includes lifesteal and optional Payload/finale counter mechanics. The public download is the complete Thanksgiving Demo setup, internal build 1.0.31, including both supplied finale cinematics. `data/releases.json` records its verified public file size and local SHA-256. New and existing players use the same full installer; the wiki has no separate patch download.
+
+Guide 1.0.33 uses the same createGearModel, gearStyle and gearPortrait modules as the current game for all 46 gear cards. They load only when near the viewport and share one renderer. Line icons remain as a fallback if 3D rendering is unavailable. Controller reference includes Aggregator quick call and Neural Architecture navigation.

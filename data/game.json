@@ -50,7 +50,7 @@
       "branch": "Recovered",
       "level": 1,
       "color": "#6dc2ff",
-      "description": "Three energy rings projected from Kalbo’s wrist lights. Story-earned; higher ranks improve damage."
+      "description": "Three energy rings projected from Kalboâ€™s wrist lights. Story-earned; higher ranks improve damage."
     },
     "vault": {
       "name": "Vault Strike",
@@ -58,7 +58,7 @@
       "level": 30,
       "cost": 1,
       "color": "#f2b86f",
-      "description": "Leap and land a melee shock strike. 22 energy · 6s recharge."
+      "description": "Leap and land a melee shock strike. 22 energy Â· 6s recharge."
     },
     "storm": {
       "name": "Storm Relay",
@@ -67,7 +67,7 @@
       "cost": 1,
       "craft": "storm",
       "color": "#8daaff",
-      "description": "Socket rebuilds Broadcast Storm’s field after you recover his carrier coils and grounding buses. Cast five seconds of strong area damage and slowing on a hostile group. 32 energy · 10s recharge."
+      "description": "Socket rebuilds Broadcast Stormâ€™s field after you recover his carrier coils and grounding buses. Cast five seconds of strong area damage and slowing on a hostile group. 32 energy Â· 10s recharge."
     },
     "whirl": {
       "name": "Baton Whirlwind",
@@ -76,7 +76,7 @@
       "cost": 1,
       "craft": "whirl",
       "color": "#83f1dd",
-      "description": "Socket rebuilds the rotary drive using recovered bearings and servo couplers. Spin with two batons for three seconds, repeatedly damaging nearby enemies and reducing incoming damage by 35%. 38 energy · 12s recharge."
+      "description": "Socket rebuilds the rotary drive using recovered bearings and servo couplers. Spin with two batons for three seconds, repeatedly damaging nearby enemies and reducing incoming damage by 35%. 38 energy Â· 12s recharge."
     },
     "trap": {
       "name": "Snare Grid",
@@ -84,7 +84,7 @@
       "level": 30,
       "cost": 1,
       "color": "#5cdec5",
-      "description": "Place and activate a conductive puck. Intruders trigger a burst, slow and electric arcs that spread to nearby enemies. 20 energy · 7s recharge."
+      "description": "Place and activate a conductive puck. Intruders trigger a burst, slow and electric arcs that spread to nearby enemies. 20 energy Â· 7s recharge."
     },
     "cascade": {
       "name": "Data Cascade",
@@ -93,7 +93,7 @@
       "cost": 1,
       "requires": "trap",
       "color": "#80baff",
-      "description": "Infect a nearby target with travelling data packets. Spreads to nearby enemies, damages systems and reduces defense. 26 energy · 8s recharge."
+      "description": "Infect a nearby target with travelling data packets. Spreads to nearby enemies, damages systems and reduces defense. 26 energy Â· 8s recharge."
     },
     "detonate": {
       "name": "Wreck Relay",
@@ -102,7 +102,7 @@
       "cost": 1,
       "requires": "reboot",
       "color": "#ffbb70",
-      "description": "Command one reclaimed ally, or a nearby unused mobile wreck, to run into the largest visible enemy group and explode. Consumes that bot; walls block the blast. 30 energy · 12s recharge. Higher ranks increase blast damage."
+      "description": "Command one reclaimed ally, or a nearby unused mobile wreck, to run into the largest visible enemy group and explode. Consumes that bot; walls block the blast. 30 energy Â· 12s recharge. Higher ranks increase blast damage."
     },
     "reboot": {
       "name": "Handshake Hijack",
@@ -110,7 +110,7 @@
       "level": 32,
       "cost": 1,
       "color": "#bca2ff",
-      "description": "Attempt to reboot a nearby mobile wreck as an ally. Mobile wrecks, flying Spoofs and regular-class replicas are eligible across areas. Genuine bosses and wall panels are excluded. 65% base success · one ally per rank (max 5); integrity slowly degrades, higher ranks last longer · 25 energy · 14s recharge. Baton and Vault are offline while an ally is active."
+      "description": "Attempt to reboot a nearby mobile wreck as an ally. Mobile wrecks, flying Spoofs and regular-class replicas are eligible across areas. Genuine bosses and wall panels are excluded. 65% base success Â· one ally per rank (max 5); integrity slowly degrades, higher ranks last longer Â· 25 energy Â· 14s recharge. Baton and Vault are offline while an ally is active."
     }
   },
   "equipment": {
@@ -610,7 +610,7 @@
           "coordinationBonus": 0.14
         },
         "name": "Arc-conductor baton",
-        "description": "+10 damage. Requires Rogue’s processor core. Improves strike coordination.",
+        "description": "+10 damage. Requires Rogueâ€™s processor core. Improves strike coordination.",
         "level": 1,
         "core": true
       },
@@ -786,7 +786,7 @@
       }
     ]
   },
-  "build": "1.0.28",
+  "build": "1.0.33",
   "bossLoot": {
     "rogue": {
       "id": "rogue-execution-grip",
