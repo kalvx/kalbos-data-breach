@@ -1,11 +1,13 @@
 {
   "demo": {
     "url": "https://drive.google.com/file/d/1Wl9WTbWT4lNOiZQQnQAER_DpKonM8HOD/view?usp=drive_link",
-    "build": "1.0.30",
-    "bytes": 1125516399,
-    "sha256": "d3e6316a986246b64cae44dbcc8d483440b09a15d561f5c210d8f2c1808a2bc7",
+    "build": "1.0.31",
+    "bytes": 1125522277,
+    "sha256": "79a18d7180b2697fd821e420c5667bbf472c755c67bfb4ac74a2ac3d4842cde0",
     "filename": "Kalbos-Data-Breach-Demo-1.0-Setup.exe",
     "notes": [
+      "The final battle now shifts through Ember Foundry, Ion Tide, Tempest Fracture and Gravity Well, with stronger contrast for combat effects.",
+      "Final-battle controller handling has been checked for takeoff, airborne Whirlwind, descent, ground baton attacks and visible Packet Shot rings.",
       "17 new specialist items can boost learned skills beyond trained rank 5 without spending extra skill points.",
       "Larger 3D equipment portraits, clearer rarity colors and actual gear drops that settle naturally on the floor.",
       "A one-time equipment tutorial for existing and new characters; replay it using Equipment help.",
